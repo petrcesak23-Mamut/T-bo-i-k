@@ -1,105 +1,34 @@
-# 🏕️ Tábořišťák
-### Najdi místo. Naplánuj výpravu. Vyraz!
+# SKAUTSKÁ MAPA
 
-**Tábořišťák** je aplikace vytvořená pro skauty, vedoucí oddílů a všechny dobrodruhy, kteří hledají vhodná místa pro skautské tábory, výpravy, víkendové pobyty a společné akce.
+Mapa tábořišť, kluboven a základen, plánovač výprav, ceny a automatický dvoustránkový výpravový list (PDF) s checklistem.
+React + TypeScript + Tauri 2 (Windows EXE) a PWA pro mobily.
 
-Cílem projektu je vytvořit přehlednou a postupně rozšiřovanou databázi míst, která skautům usnadní plánování akcí, výběr vhodného zázemí a přípravu na cestu.
+## Spuštění ve vývoji
+    npm install
+    npm run dev            # prohlížeč (http://localhost:5173)
+    npm run desktop:dev    # okno Tauri (vyžaduje Rust)
 
-## 🗺️ Co aplikace nabízí?
+## Instalátor pro Windows (EXE)
+Spolehlivě se sestavuje na Windows. Nejjednodušší cesta: nahrajte projekt na GitHub a spusťte
+workflow **Actions → Windows instalátor (EXE) → Run workflow**. Výstup: `SkautskaMapa-setup-x64.exe` (artefakt).
+Lokálně na Windows: nainstalujte Node 22 + Rust + Visual Studio Build Tools, pak `npm run desktop:build`.
+Instalátor (NSIS) vytvoří zástupce na ploše i v nabídce Start a lze ho standardně odinstalovat.
+Bez podpisového certifikátu zobrazí Windows varování SmartScreen.
 
-### Evidence a vyhledávání míst
-- Tábořiště a letní táborové základny.
-- Skautské klubovny a oddílové základny.
-- Turistické chaty a horské objekty.
-- Ubytovny, kempy a rekreační zařízení.
-- Školy v přírodě a další možnosti ubytování.
-- Další místa vhodná pro skautskou činnost.
+## Co je hotové
+Mapa (OSM, 3 podklady, filtry, okolí polohy, nádraží a zastávky z OSM), 12 kategorií s vlastními formuláři,
+administrátor může přidat druh zařízení i vlastní parametry, detail s ceníkem, fotkami a hodnocením,
+plánovač a kalkulace nákladů, checklist přizpůsobený druhu a vybavení zařízení, připravenost výpravy,
+PDF na max. 2 strany A4 s QR kódy, role a schvalování (lokálně), offline režim, záloha/obnova dat,
+fronta změn (outbox) připravená na synchronizaci.
 
-### 📍 Podrobné informace o každém místě
+## Co zbývá (poslední etapa)
+Centrální server (PostgreSQL + API, viz `ARCHITEKTURA.md` a `schema.sql`): přihlášení, schvalování mezi uživateli,
+synchronizace (`src/lib/sync.ts` je klient hotový), předpočítané skutečné trasy k nádraží a zastávkám,
+podepsané automatické aktualizace (`tauri-plugin-updater` vyžaduje vlastní podpisový klíč).
 
-Každá lokalita bude mít vlastní detailní kartu obsahující dostupné informace, například:
-- Název a přesnou polohu.
-- Fotografie a popis objektu.
-- Kontaktní údaje a správce.
-- Kapacitu a možnosti ubytování.
-- Sociální zařízení, sprchy a kuchyň.
-- Pitnou vodu a elektrickou energii.
-- Možnosti vaření a stravování.
-- Vybavení a technické zázemí.
-- Dopravní dostupnost a parkování.
-- Okolní přírodu, turistické trasy a zajímavosti.
-- Podmínky pronájmu a orientační ceny.
-- Omezení, pravidla a důležité informace.
+## Data
+Všechna ukázková zařízení jsou vymyšlená a označená DEMO. Smazat je lze v části Správa aplikace.
 
-Rozsah informací se bude přizpůsobovat typu místa. Tábořiště bude mít jiné parametry než klubovna, turistická chata nebo klasické ubytovací zařízení.
-
-### ☑️ Checklist pro přípravu výpravy
-
-Každé místo bude obsahovat praktický checklist přizpůsobený jeho charakteru.
-
-Uživatel si bude moci:
-- Projít seznam důležitých informací a vybavení.
-- Označit splněné a ověřené položky.
-- Doplnit vlastní poznámky.
-- Přidat informace, které v databázi chybí.
-- Zapsat otázky pro správce objektu.
-- Vytisknout checklist a vzít si ho s sebou na cestu.
-
-Checklist bude možné průběžně doplňovat a upravovat. Jeho cílem je, aby vedoucí na nic důležitého nezapomněl.
-
-### 🖨️ Tisk a export
-
-Aplikace umožní vytvořit přehledný dokument s nejdůležitějšími informacemi o vybraném místě.
-
-Výstup bude obsahovat:
-- Základní informace o lokalitě.
-- Kontakty a adresu.
-- Důležité technické a provozní informace.
-- Vybavení a možnosti využití.
-- Upozornění a omezení.
-- Checklist pro přípravu a vlastní poznámky.
-
-Cílem je vytvořit stručný, maximálně dvoustránkový přehled, který si vedoucí může vytisknout a vzít s sebou na výpravu.
-
-### 👥 Komunitní rozšiřování databáze
-
-Projekt počítá s tím, že databázi bude možné postupně rozšiřovat nejen prostřednictvím správce aplikace, ale také pomocí jednotlivých uživatelů.
-
-Do budoucna bude možné:
-- Přidávat nová tábořiště a ubytovací zařízení.
-- Navrhovat nové lokality.
-- Doplňovat fotografie a zkušenosti.
-- Aktualizovat kontakty a vybavení.
-- Sdílet vlastní poznámky a doporučení.
-- Ověřovat aktuálnost informací.
-
-Cílem je vytvořit společnou databázi, ze které budou moci čerpat skautská střediska a oddíly napříč Českou republikou.
-
-## 🚀 Budoucí rozvoj
-
-Projekt je koncipován jako postupně rozšiřitelná aplikace. Do budoucna se počítá například s:
-
-- Uživatelskými účty a správou vlastních příspěvků.
-- Mapovým zobrazením všech lokalit.
-- Filtrováním podle typu ubytování a vybavení.
-- Hodnocením a zkušenostmi ostatních skautů.
-- Fotogaleriemi jednotlivých míst.
-- Ukládáním oblíbených lokalit.
-- Sdílením míst mezi vedoucími.
-- Rozšířením o další typy objektů a zázemí.
-
-## 💻 Dostupnost aplikace
-
-Cílem je vytvořit aplikaci, kterou bude možné pohodlně používat na počítači i dalších zařízeních.
-
-Do budoucna se počítá také se samostatnou instalovatelnou desktopovou aplikací s vlastní ikonou, aby byl Tábořišťák vždy snadno dostupný.
-
-## 🎯 Hlavní myšlenka projektu
-
-**Najdi místo. Naplánuj výpravu. Vyraz!**
-
-Tábořišťák má být praktickým pomocníkem pro každého skautského vedoucího, který plánuje výpravu, tábor nebo společnou akci.
-
-Projekt vzniká s cílem usnadnit sdílení zkušeností, zpřístupnit užitečné informace a vytvořit jedno společné místo pro plánování skautských aktivit.
-
-**Tábořišťák – protože každá dobrá výprava začíná výběrem správného místa.** 🌲🏕️
+## Testy
+    npx tsx tests-rules.mts

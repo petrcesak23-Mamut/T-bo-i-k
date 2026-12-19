@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b8a4b"/><stop offset="1" stop-color="#1f4a2a"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="210" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="400" fill="#f4ecd8"/>
+  <circle cx="512" cy="512" r="400" fill="none" stroke="#d9822b" stroke-width="22"/>
+  <g stroke="#1f4a2a" stroke-width="14" opacity=".35"><path d="M512 140v90M512 794v90M140 512h90M794 512h90"/></g>
+  <path d="M512 270l-170 300h340z" fill="#2f6b3a"/>
+  <path d="M512 350l-130 230h260z" fill="#3b8a4b"/>
+  <path d="M470 650l42-95 42 95z" fill="#f4ecd8" opacity="0"/>
+  <path d="M440 580h144l-72 -128z" fill="none"/>
+  <path d="M512 440v140" stroke="#1f4a2a" stroke-width="10" opacity="0"/>
+  <path d="M470 700l42-130 42 130z" fill="#1f4a2a"/>
+  <path d="M512 760c-70-92-110-140-110-190a110 110 0 0 1 220 0c0 50-40 98-110 190z" fill="#d9822b" stroke="#fff" stroke-width="12"/>
+  <circle cx="512" cy="570" r="40" fill="#fff"/>
+  <path d="M300 760q212 70 424 0" fill="none" stroke="#1f4a2a" stroke-width="16" stroke-linecap="round" stroke-dasharray="4 30"/>
+</svg>
